@@ -17,6 +17,7 @@ export default function Hero() {
   const mouseCurrent = useRef({ x: 0.5, y: 0.5 });
   
   const [isHovered, setIsHovered] = useState(false);
+  const isHoveredRef = useRef(false);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -110,9 +111,16 @@ export default function Hero() {
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
+    // Track visibility of Hero container to pause rendering when offscreen
+    let isHeroVisible = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      isHeroVisible = entry.isIntersecting;
+    }, { threshold: 0 });
+    observer.observe(container);
+
     // 4. GSAP Ticker for render loop and smooth lerping
     const renderTick = () => {
-      if (!isTexturesLoaded) return;
+      if (!isTexturesLoaded || !isHeroVisible) return;
       
       // Lerp the mouse coordinates smoothly
       mouseCurrent.current.x = gsap.utils.interpolate(mouseCurrent.current.x, mouseTarget.current.x, 0.1);
@@ -159,6 +167,7 @@ export default function Hero() {
     
     const onMouseEnter = () => {
       setIsHovered(true);
+      isHoveredRef.current = true;
       gsap.to(uniforms.uHovered, {
         value: 1.0,
         duration: 1.2,
@@ -171,6 +180,7 @@ export default function Hero() {
     
     const onMouseLeave = () => {
       setIsHovered(false);
+      isHoveredRef.current = false;
       gsap.to(uniforms.uHovered, {
         value: 0.0,
         duration: 1.2,
@@ -204,7 +214,7 @@ export default function Hero() {
             mouseTarget.current.y = 1.0 - ((touch.clientY - rect.top) / height);
             
             // Toggle hover effect on touch
-            if (!isHovered) {
+            if (!isHoveredRef.current) {
                 onMouseEnter();
             }
         }
@@ -227,6 +237,7 @@ export default function Hero() {
       renderer.dispose();
       material.dispose();
       geometry.dispose();
+      observer.disconnect();
       // NOTE: should realistically dispose textures too 
     };
   }, []);
@@ -259,12 +270,12 @@ export default function Hero() {
           {/* Left Side: Intro and Title */}
           <div className="flex-1 max-w-lg lg:max-w-xl text-left">
             <p className="text-sm md:text-base text-gray-300 font-medium tracking-widest uppercase mb-6 opacity-90 drop-shadow-md">
-              Hey, I’m Leeshark
+              Hey, I’m Rishav Singh
             </p>
             
-            <h1 className="text-2xl md:text-3xl lg:text-[1rem] xl:text-[3.5rem] font-bold tracking-tighter drop-shadow-2xl leading-[1.05] font-sans">
-              Crafting Digital<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500 font-serif italic font-light pr-2">Excellence</span> from<br />
+            <h1 className="text-2xl md:text-3xl lg:text-[3rem] xl:text-[3.5rem] font-bold tracking-tighter drop-shadow-2xl leading-[1.05] font-sans">
+              Crafting Intelligent<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-purple-500 font-serif italic font-light pr-2">AI Systems</span> from<br />
               End to End
             </h1>
           </div>
@@ -272,12 +283,31 @@ export default function Hero() {
           {/* Right Side: Description and CTA */}
           <div className=" flex-1 max-w-md text-left md:text-right flex flex-col md:items-end">
             <p className="w-110 text-lg md:text-xl text-gray-300 drop-shadow-xl font-light tracking-wide leading-relaxed mb-8">
-              I build scalable web applications that merge striking design with robust, high-performance functionality. Seamless interactions, engineered for the future.
+              I build intelligent computer vision models and high-performance full-stack web applications, merging machine learning with modern engineering for the future.
             </p>
             
-            <button className="pointer-events-auto px-8 py-4 rounded-full border border-white/30 text-white text-sm tracking-[0.2em] uppercase font-medium hover:bg-white hover:text-black hover:border-white transition-all duration-500 backdrop-blur-sm shadow-xl inline-block">
-              Start a Project
-            </button>
+            <a 
+              href="/rishav_it.pdf" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="pointer-events-auto px-8 py-4 rounded-full border border-white/30 text-white text-sm tracking-[0.2em] uppercase font-medium hover:bg-white hover:text-black hover:border-white transition-all duration-500 backdrop-blur-sm shadow-xl inline-flex items-center gap-2.5 group/btn"
+            >
+              <span>Resume</span>
+              <svg 
+                width="14" 
+                height="14" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2.5" 
+                strokeLinecap="round" 
+                strokeLinejoin="round" 
+                className="transform group-hover/btn:translate-y-0.5 transition-transform duration-300"
+              >
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
           </div>
             
         </div>

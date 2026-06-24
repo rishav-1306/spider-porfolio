@@ -4,6 +4,7 @@ import gsap from 'gsap';
 const NAV_LINKS = [
   { name: 'Home', href: '#' },
   { name: 'About', href: '#about' },
+  { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
   { name: 'Contact', href: '#contact' },
 ];
@@ -105,52 +106,54 @@ export default function Navbar() {
           {/* Logo */}
           <div className="flex items-center gap-2 cursor-pointer group">
             {/* Minimalist Spider/Web-inspired SVG Logo */}
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110">
-              <path d="M12 2L12 22M2 12L22 12M5 5L19 19M5 19L19 5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-              <circle cx="12" cy="12" r="6" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 text-red-500 transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]">
+              <path d="M12 2L12 22M2 12L22 12M5 5L19 19M5 19L19 5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+              <circle cx="12" cy="12" r="6" stroke="currentColor" strokeWidth="1.25" strokeDasharray="2 2" />
             </svg>
-            <span className="text-white font-bold tracking-widest uppercase text-sm ml-2 opacity-90 group-hover:opacity-100 transition-opacity">
-              Spider
+            <span className="text-white font-extrabold tracking-[0.2em] uppercase text-lg md:text-xl lg:text-2xl ml-3 opacity-95 group-hover:opacity-100 transition-all duration-300 group-hover:text-red-500">
+              Rishav
             </span>
           </div>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center space-x-10">
+          <div className="hidden md:flex items-center space-x-12 lg:space-x-14">
             {NAV_LINKS.map((link, index) => (
               <a 
                 key={link.name} 
                 href={link.href}
                 ref={el => linksRef.current[index] = el}
-                className="relative text-gray-400 hover:text-white text-sm font-medium tracking-wide transition-colors duration-300 group"
+                className="relative text-gray-200 hover:text-red-400 text-base md:text-lg lg:text-xl font-bold tracking-wider transition-colors duration-300 group"
               >
                 {link.name}
-                {/* Center-out underline animation */}
-                <span className="absolute -bottom-1 left-1/2 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                {/* Center-out glowing red-to-purple gradient underline animation */}
+                <span className="absolute -bottom-2 left-1/2 w-0 h-[3px] bg-gradient-to-r from-red-500 to-purple-500 shadow-[0_0_8px_rgba(239,68,68,0.6)] transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
               </a>
             ))}
           </div>
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <button 
+            <a 
+              href="#contact"
               ref={el => linksRef.current[NAV_LINKS.length] = el} // animate with the links
-              className="relative px-6 py-2.5 rounded-full overflow-hidden group bg-transparent border border-white/20 text-white text-sm font-medium tracking-wider hover:border-white/60 transition-colors duration-300"
+              className="relative inline-block px-8 py-3.5 rounded-full overflow-hidden group bg-transparent border border-red-500/30 hover:border-red-500 text-white text-base font-bold tracking-widest transition-all duration-300 shadow-[0_0_15px_rgba(239,68,68,0)] hover:shadow-[0_0_20px_rgba(239,68,68,0.2)]"
             >
               <span className="relative z-10 group-hover:text-black transition-colors duration-300">Let's Talk</span>
               {/* Button Inner Fill Effect */}
-              <div className="absolute inset-0 h-full w-full bg-white scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]" />
-            </button>
+              <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-red-600 to-purple-600 scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]" />
+            </a>
           </div>
 
           {/* Mobile Hamburger Toggle */}
           <button 
-            className="md:hidden text-white p-2 z-50 relative"
+            className="md:hidden text-white p-2.5 z-50 relative"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle navigation menu"
           >
-            <div className="w-6 h-5 flex flex-col justify-between">
-              <span className={`w-full h-[1px] bg-white transition-transform duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-[10px]' : ''}`} />
-              <span className={`w-full h-[1px] bg-white transition-opacity duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
-              <span className={`w-full h-[1px] bg-white transition-transform duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-[10px]' : ''}`} />
+            <div className="w-7 h-5 flex flex-col justify-between">
+              <span className={`w-full h-[3px] bg-white transition-transform duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-[9px]' : ''}`} />
+              <span className={`w-full h-[3px] bg-white transition-opacity duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
+              <span className={`w-full h-[3px] bg-white transition-transform duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-[9px]' : ''}`} />
             </div>
           </button>
         </div>
@@ -176,13 +179,14 @@ export default function Navbar() {
             </a>
           ))}
           
-          <button 
+          <a 
+            href="#contact"
             ref={el => mobileLinksRef.current[NAV_LINKS.length] = el}
             onClick={() => setIsMobileMenuOpen(false)}
-            className="mt-8 px-8 py-3 rounded-full border border-white text-white tracking-widest hover:bg-white hover:text-black transition-all duration-300"
+            className="mt-8 px-8 py-3 rounded-full border border-white text-white tracking-widest hover:bg-white hover:text-black transition-all duration-300 text-center inline-block"
           >
             Hire Me
-          </button>
+          </a>
         </div>
       </div>
     </>
